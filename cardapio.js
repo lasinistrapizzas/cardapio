@@ -9,18 +9,18 @@ window.CARDAPIO = {
   whatsapp: "5551999442176",
 
   // Período: texto completo e curto (selo do topo)
-  periodo: "Cardápio de 5 de dezembro",
-  periodoCurto: "Só sábado · 05 dez",
+  periodo: "Cardápio de 11 e 12 de dezembro",
+  periodoCurto: "11 e 12 dez",
 
   // Quantas pizzas por noite (inclui a doce). Vazio ou 0 esconde o aviso.
   pizzasPorNoite: 10,
   // Como os dias aparecem nos textos ("Como funciona" e rodapé)
-  diasTexto: "sábado",
+  diasTexto: "sexta e sábado",
   // Dias de retirada. "aberto: false" mostra o aviso e não deixa escolher.
   // Cada horário fecha sozinho 15 minutos antes da retirada (não existe horário de corte geral).
   dias: [
-    { rotulo: "Sexta",  data: "2026-12-04", aberto: false, aviso: "Sexta temos um evento. Esta semana a retirada é só no sábado." },
-    { rotulo: "Sábado", data: "2026-12-05", aberto: true }
+    { rotulo: "Sexta",  data: "2026-12-11", aberto: true },
+    { rotulo: "Sábado", data: "2026-12-12", aberto: true }
   ],
 
   // Horários de retirada oferecidos
@@ -40,7 +40,7 @@ window.CARDAPIO = {
   instagram: "lasinistrapizzas",
 
   // Texto da prévia do link no WhatsApp (vazio: monta sozinho com a pizza da semana e as datas)
-  ogDescricao: "La Prima: filé com mostarda e pimentões, a pizza que uma cliente sugeriu. Só sábado, 5 de dezembro. Pede aqui e busca com hora marcada.",
+  ogDescricao: "Filadélfia: do temaki pra pizza. Sexta e sábado, 11 e 12 de dezembro. Pede aqui e busca com hora marcada.",
 
   // Legenda embaixo da primeira foto (vazio esconde)
 
@@ -51,13 +51,14 @@ window.CARDAPIO = {
   // "toalha": topo com toalha xadrez e a pizza da semana num cartão (só quando há 1 destaque)
   topo: "poster",
 
+  // Cor do box da pizza da semana: "" (preto) ou "creme"
+  boxCor: "creme",
+
   destaques: [
-    { id: "la-prima", foto: "prima", nome: "La Prima", script: "Filé com mostarda e pimentões",
-      pedido: "La Prima",
-      // RASCUNHO: textos para aprovar
-      intro: "A receita vem da casa da Fernanda, da Ballerin Cia de Dança. Ela pediu, a gente levou pra nossa massa de longa fermentação, e agora ela chega pra todo mundo. Prima é \"primeira\" em italiano: a primeira pizza da semana que nasce de uma cliente.",
-      citacao: { texto: "Esse é o sabor que eu faço em casa quando faço pizzas. Fica uma delícia! Lá em casa é o nosso sabor favorito.", autor: "Fernanda de Christo" },
-      descricao: ["Molho de tomate pelati, mozzarella de búfala e provolone, filé selado no alho e tomilho, molho de mostarda agridoce e pimentões assados.", "Finalizada com cebolinha."], preco: 95 }
+    { id: "filadelfia", foto: "fila", nome: "Filadélfia", script: "do temaki pra pizza", nomeLegivel: true,
+      pedido: "Filadélfia",
+      intro: "Toda vez que a gente vai no sushi, o pedido é o mesmo: temaki filadélfia. Essa é a nossa versão da combinação que a gente mais ama, com a massa de longa fermentação no lugar da alga e do arroz.",
+      descricao: ["Mozzarella de búfala, salmão assado na manteiga, cream cheese, cebolinha, molho tarê e gergelim."], preco: 90 }
   ],
 
   // Frase que aparece logo abaixo do título "Salgadas"
@@ -77,10 +78,12 @@ window.CARDAPIO = {
 
   // Doce no mesmo padrão das salgadas: meia pizza saindo pela esquerda, texto à direita
   doceLateral: true,
+  // Fundo da doce: "" (preto) ou "terracota"
+  doceFundo: "terracota",
 
   // Doce (foto: img/doce-*.avif / .webp)
   doces: [
-    { id: "cheesecake-frutas-vermelhas", foto: "doce-fv", nome: "Frutas vermelhas", pedido: "Frutas Vermelhas", preco: 50,
-      descricao: ["Inspirada no cheesecake: cream cheese, geleia artesanal de frutas vermelhas, chocolate branco e butter cookies."] }
+    { id: "romeo-giulietta", foto: "romeu", nome: "Romeo e Giulietta", pedido: "Romeo e Giulietta", preco: 50,
+      descricao: ["Goiabada, cream cheese e raspas de limão siciliano."] }
   ]
 };
