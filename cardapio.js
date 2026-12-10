@@ -77,7 +77,7 @@ window.CARDAPIO = {
   ],
 
   // Doce no mesmo padrão das salgadas: meia pizza saindo pela esquerda, texto à direita
-  doceLateral: true,
+  doceInteira: true,
   // Fundo da doce: "" (preto) ou "terracota"
   doceFundo: "terracota",
 

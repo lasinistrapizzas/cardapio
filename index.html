@@ -364,8 +364,8 @@ input.cupom::placeholder{text-transform:none;letter-spacing:.02em}
 }
 /* ---------- topo poster: tudo em terracota ---------- */
 .poster{position:relative;z-index:1;background:var(--t);color:var(--c)}
-.poster .topo{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:calc(18px + env(safe-area-inset-top)) var(--pad) 14px;max-width:880px;margin:0 auto}
-.poster .logo{width:clamp(96px,27vw,128px);height:auto;color:var(--c)}
+.poster .topo{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:calc(18px + env(safe-area-inset-top)) var(--pad) 14px;max-width:880px;margin:0 auto}
+.poster .logo{width:clamp(96px,27vw,128px);height:auto;color:var(--c);transform:translateY(calc(17px - clamp(96px,27vw,128px) * .3073))}  /* sobe o logo até a base da tag */
 .selo{font-weight:500;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid var(--c);border-radius:999px;padding:9px 14px 8px;white-space:nowrap}
 .nav.nav-t{background:var(--t);border-bottom:0;max-width:none;padding:6px 0 14px}
 .nav.nav-t .nav-in{display:flex;gap:6px;max-width:880px;margin:0 auto;width:100%;padding:0 var(--pad)}
@@ -422,6 +422,25 @@ input.cupom::placeholder{text-transform:none;letter-spacing:.02em}
   #doce.escuro .sx.l .ph{left:calc(0px - var(--edge) - var(--pw) * .62)}
 }
 #doce.escuro .sx .foto img{filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
+/* doce: pizza inteira alinhada à esquerda, cortando um pouco na borda */
+#doce.escuro:has(.dz){overflow:hidden;padding-bottom:44px}  /* respiro embaixo igual ao vão entre a pizza e o nome */
+.dz .ph{width:clamp(320px,112vw,600px);margin:-30px 0 0 calc(50% - 50vw - 11vw)}  /* mesmo tamanho da pizza da semana */
+.dz .row{flex-wrap:wrap;row-gap:10px}
+.dz .row .nm{flex-basis:100%}
+.dz .row .dots{display:none}
+.dz .foto{width:100%;max-width:none;margin:0}
+.dz .foto img{filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
+.dz .tx{margin-top:10px}
+.dz .it{padding:0}
+@media (min-width:760px){
+  .dz{display:grid;grid-template-columns:530px minmax(0,1fr);column-gap:30px;align-items:center}
+  .dz .ph{width:650px;margin:-50px 0 0 calc(0px - var(--pad) - 76px)}
+  #doce.escuro:has(.dz){padding-bottom:20px}
+  .dz .row{flex-wrap:wrap;row-gap:10px}
+  .dz .row .nm{flex-basis:100%}
+  .dz .row .dots{display:none}
+  .dz .it .desc{max-width:46ch}
+}
 #doce.escuro .row .dots{border-bottom-color:rgba(248,245,238,.6)}
 #doce.escuro .it .desc{color:rgba(248,245,238,.82)}
 #doce.escuro .add.on{background:var(--c);color:var(--k)}
@@ -569,7 +588,7 @@ input.cupom::placeholder{text-transform:none;letter-spacing:.02em}
   </div>
 </dialog>
 
-<script src="cardapio.js?v=9fdf4400"></script>
+<script src="cardapio.js?v=ac856916"></script>
 <script>
 (function(){
   var C = window.CARDAPIO;
@@ -676,6 +695,11 @@ input.cupom::placeholder{text-transform:none;letter-spacing:.02em}
   if (C.salgadas.some(function(p){ return p.foto && IMG[p.foto]; })) $('#lista-salgadas').classList.add('com-fotos');
   if (C.doceFundo === 'terracota') $('#doce').classList.add('terra');
   $('#lista-doces').innerHTML = C.doces.map(function(p){
+    if (p.foto && IMG[p.foto] && C.doceInteira) {
+      var di = '<article class="it"><div class="row"><h3 class="nm">' + esc(p.pedido || p.nome) + '</h3><span class="dots" aria-hidden="true"></span>' + preco(p.preco) + (aberto ? addBtn(p.id) : '') + '</div>' +
+        '<p class="desc">' + descHTML(p.descricao) + '</p></article>';
+      return '<div class="dz"><div class="ph">' + fotoHTML(p.foto, '(min-width: 760px) 560px, 100vw') + '</div><div class="tx">' + di + '</div></div>';
+    }
     if (p.foto && IMG[p.foto] && C.doceLateral) {
       var it = '<article class="it"><div class="row"><h3 class="nm">' + esc(p.pedido || p.nome) + '</h3><span class="dots" aria-hidden="true"></span>' + preco(p.preco) + (aberto ? addBtn(p.id) : '') + '</div>' +
         '<p class="desc">' + descHTML(p.descricao) + '</p></article>';
