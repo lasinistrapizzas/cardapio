@@ -9,8 +9,8 @@ window.CARDAPIO = {
   whatsapp: "5551999442176",
 
   // Período: texto completo e curto (selo do topo)
-  periodo: "Cardápio de 11 e 12 de dezembro",
-  periodoCurto: "11 e 12 dez",
+  periodo: "Cardápio de 18 e 19 de dezembro",
+  periodoCurto: "18 e 19 dez",
 
   // Quantas pizzas por noite (inclui a doce). Vazio ou 0 esconde o aviso.
   pizzasPorNoite: 10,
@@ -19,8 +19,8 @@ window.CARDAPIO = {
   // Dias de retirada. "aberto: false" mostra o aviso e não deixa escolher.
   // Cada horário fecha sozinho 15 minutos antes da retirada (não existe horário de corte geral).
   dias: [
-    { rotulo: "Sexta",  data: "2026-12-11", aberto: true },
-    { rotulo: "Sábado", data: "2026-12-12", aberto: true }
+    { rotulo: "Sexta",  data: "2026-12-18", aberto: true },
+    { rotulo: "Sábado", data: "2026-12-19", aberto: true }
   ],
 
   // Horários de retirada oferecidos
@@ -40,7 +40,7 @@ window.CARDAPIO = {
   instagram: "lasinistrapizzas",
 
   // Texto da prévia do link no WhatsApp (vazio: monta sozinho com a pizza da semana e as datas)
-  ogDescricao: "Filadélfia: do temaki pra pizza. Sexta e sábado, 11 e 12 de dezembro. Pede aqui e busca com hora marcada.",
+  ogDescricao: "Fraldinha ao Malbec: vocês escolheram. Última fornada de 2026, sexta e sábado, 18 e 19 de dezembro. Pede aqui e busca com hora marcada.",
 
   // Legenda embaixo da primeira foto (vazio esconde)
 
@@ -51,14 +51,26 @@ window.CARDAPIO = {
   // "toalha": topo com toalha xadrez e a pizza da semana num cartão (só quando há 1 destaque)
   topo: "poster",
 
+  // Tema de cor do topo: "" (terracota) ou "noite" (preto, com o box em cartão de rótulo)
+  tema: "noite",
+
+  // Selo redondo colado na foto da pizza da semana (vazio esconde). Use | para quebrar linha.
+  seloFoto: "Última|fornada|de 2026",
+
+  // Aviso logo acima do botão "Montar meu pedido" (vazio esconde)
+  aviso: "Depois dessa, vamos dar uma folga para o forno. Voltamos dia 8 de janeiro.",
+
   // Cor do box da pizza da semana: "" (preto) ou "creme"
   boxCor: "creme",
 
   destaques: [
-    { id: "filadelfia", foto: "fila", nome: "Filadélfia", script: "do temaki pra pizza", nomeLegivel: true,
-      pedido: "Filadélfia",
-      intro: "Toda vez que a gente vai no sushi, o pedido é o mesmo: temaki filadélfia. Essa é a nossa versão da combinação que a gente mais ama, com a massa de longa fermentação no lugar da alga e do arroz.",
-      descricao: ["Mozzarella de búfala, salmão assado na manteiga, cream cheese, cebolinha, molho tarê e gergelim."], preco: 90 }
+    { id: "fraldinha", foto: "fral", nome: "Fraldinha ao Malbec",
+      // título montado: palavra em Playfair (caixa baixa) + complemento em Cherolina
+      titulo: { nome: "fraldinha", script: "ao malbec" },
+      pedido: "Fraldinha ao Malbec",
+      intro: "Pizza da semana não volta. É a regra da casa. Mas essa é a última fornada antes do recesso, e a gente deixou vocês escolherem qual merecia fechar o ano. Deu Fraldinha ao Malbec.",
+      descricao: ["Molho de tomate pelati, mozzarella de búfala, fraldinha preparada na panela de pressão com vinho malbec.",
+                  "Finalizada com rúcula e parmesão fresco."], preco: 80 }
   ],
 
   // Frase que aparece logo abaixo do título "Salgadas"
@@ -66,7 +78,7 @@ window.CARDAPIO = {
 
   // Salgadas (foto: img/sal-*.avif / .webp, meia pizza saindo pela lateral)
   salgadas: [
-    { id: "4-queijos", nome: "4 Queijos", preco: 65, foto: "sal-4queijos",
+    { id: "4-queijos", nome: "4 Queijos", preco: 65, foto: "sal-4q2",
       descricao: ["Provolone, queijo cremoso e gorgonzola."] },
     { id: "calabresa", nome: "Calabresa", preco: 65, foto: "sal-calabresa",
       descricao: ["Calabresa, cebola roxa e hot honey de limão siciliano."] },
@@ -84,6 +96,7 @@ window.CARDAPIO = {
   // Doce (foto: img/doce-*.avif / .webp)
   doces: [
     { id: "romeo-giulietta", foto: "romeu", nome: "Romeo e Giulietta", pedido: "Romeo e Giulietta", preco: 50,
+      intro: "Também escolhida por vocês na enquete: a doce que fecha o ano.",
       descricao: ["Goiabada, cream cheese e raspas de limão siciliano."] }
   ]
 };
